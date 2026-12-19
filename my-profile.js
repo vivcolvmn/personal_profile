@@ -1,167 +1,139 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const h1 = document.createElement("h1")
-    document.body.appendChild(h1)
-    h1.id = "h1"
-    h1.className = "name"
+    const content = document.getElementById("content");
+    const tabs = document.querySelectorAll(".nav button");
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    const mainContainer = document.createElement("div");
-    mainContainer.className = "main";
-    document.body.appendChild(mainContainer);
+    /* ---------- Your content: edit here ---------- */
 
-    const pageLinks = document.createElement("div")
-    mainContainer.appendChild(pageLinks)
-    pageLinks.className = "my-details"
+    const bio = [
+        "I'm a full stack software engineer who builds and deploys web " +
+        "applications. I'm most experienced with the PERN stack (PostgreSQL, " +
+        "Express, React, and Node.js), and I pick up new tools quickly. I trained " +
+        "in full-stack JavaScript at Techtonica and have built and deployed " +
+        "multiple applications end to end.",
 
-    const aboutMe = document.createElement("img");
-    pageLinks.appendChild(aboutMe);
-    aboutMe.className = "aboutMe"
-    aboutMe.src = "resources/about_me.png";
-    let aboutMeStatus = "not clicked"
-    aboutMe.addEventListener("mouseover", () => {
-        aboutMe.src = "resources/about_me2.png";
-    });
-    aboutMe.addEventListener("mouseleave", () => {
-        if (aboutMeStatus === "not clicked") {
-            aboutMe.src = "resources/about_me.png";
+        "Before moving into software, I served as treasurer for the Student " +
+        "Cooperative Association, where I managed finances with " +
+        "QuickBooks and Excel and worked daily across the Microsoft Office suite. " +
+        "That role taught me accuracy, accountability, and how to communicate " +
+        "clearly with a team.",
+
+        "I'm driven by curiosity, enjoy breaking complex problems into clear, " +
+        "workable pieces, and I'm especially interested in how artificial " +
+        "intelligence can be applied to them. I'm looking for a software " +
+        "engineering role where I can keep growing, collaborate with a team, and " +
+        "build products people enjoy using."
+    ];
+
+    const photo = "resources/profile.jpg"; // add your picture at this path
+    const resume = "resources/resume.pdf";            // add your resume at this path
+
+    const projects = [
+        { name: "Netflix Wireframe", note: "HTML/CSS only", url: "https://netflix-wireframe-project.onrender.com/" },
+        { name: "Catstagram", url: "https://catstagram-project.onrender.com/" },
+        { name: "Tic-Tac-Toe", url: "https://tic-tac-toe-project-pz0g.onrender.com/" },
+        { name: "Guess the Secret Number", url: "https://gameproject-fe4h.onrender.com/" },
+        { name: "Study Buddy App", url: "https://study-planner-2ngx.onrender.com/login" }
+    ];
+
+    const contacts = [
+        { name: "E-mail", url: "mailto:vivcolvmn@gmail.com", sameTab: true },
+        { name: "GitHub", url: "https://github.com/vivcolvmn" },
+        { name: "LinkedIn", url: "https://www.linkedin.com/in/vivian-villanueva-13a4b130b/" }
+    ];
+
+    /* ---------- Helpers ---------- */
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+    }
+
+    function makeLink(item, className) {
+        const a = el("a", className, item.name);
+        a.href = item.url;
+        if (!item.sameTab) {
+            a.target = "_blank";
+            a.rel = "noopener";
         }
-    });
+        return a;
+    }
 
-    const projects = document.createElement("img");
-    pageLinks.appendChild(projects);
-    projects.className = "projects";
-    projects.src = "resources/projects.png";
-    let projectsStatus = "not clicked"
-    projects.addEventListener("mouseover", () => {
-        projects.src = "resources/projects2.png";
-    });
-    projects.addEventListener("mouseleave", () => {
-        if (projectsStatus === "not clicked") {
-            projects.src = "resources/projects.png";
+    function makeLinkList(items) {
+        const ul = el("ul", "link-list");
+        items.forEach(item => {
+            const li = el("li");
+            const a = makeLink(item);
+            if (item.note) a.appendChild(el("span", "", item.note));
+            li.appendChild(a);
+            ul.appendChild(li);
+        });
+        return ul;
+    }
+
+    /* ---------- Views (each returns the section to inject) ---------- */
+
+    const views = {
+        about() {
+            const section = el("section", "view");
+            section.appendChild(el("h2", "", "About Me"));
+
+            const avatar = el("div", "avatar");
+            avatar.appendChild(el("span", "avatar-fallback", "V"));
+            const img = el("img");
+            img.src = photo;
+            img.alt = "Portrait of Vivian";
+            img.addEventListener("error", () => img.remove()); // keep the "V" if no photo yet
+            avatar.appendChild(img);
+            section.appendChild(avatar);
+
+            const bioBox = el("div", "bio");
+            bio.forEach(paragraph => bioBox.appendChild(el("p", "", paragraph)));
+            section.appendChild(bioBox);
+
+            const resumeLink = makeLink({ name: "View Resume", url: resume }, "btn");
+            section.appendChild(resumeLink);
+            return section;
+        },
+
+        projects() {
+            const section = el("section", "view");
+            section.appendChild(el("h2", "", "Projects"));
+            section.appendChild(makeLinkList(projects));
+            return section;
+        },
+
+        contact() {
+            const section = el("section", "view");
+            section.appendChild(el("h2", "", "Contact"));
+            section.appendChild(makeLinkList(contacts));
+            return section;
         }
-    });
+    };
 
-    const contact = document.createElement("img");
-    pageLinks.appendChild(contact);
-    contact.className = "contact"
-    contact.src = "resources/contact.png";
-    let contactStatus = "not clicked"
-    contact.addEventListener("mouseover", () => {
-        contact.src = "resources/contact2.png";
-    });
-    contact.addEventListener("mouseleave", () => {
-        if (contactStatus === "not clicked") {
-            contact.src = "resources/contact.png";
-        }
-    });
+    /* ---------- Switching between views ---------- */
 
-    const currentEvent = document.createElement("div");
-    currentEvent.className = "currentEvent";
-    mainContainer.appendChild(currentEvent);
+    function show(name) {
+        if (!views[name]) name = "about";
 
-    aboutMe.addEventListener("click", () => {
-        aboutMeStatus = "clicked"
-        projectsStatus = "not clicked";
-        contactStatus = "not clicked";
-        aboutMe.src = "resources/about_me2.png";
-        projects.src = "resources/projects.png";
-        contact.src = "resources/contact.png";
-        currentEvent.className = "bio";
-        currentEvent.innerHTML = "<div>Vivian is a multifaceted individual whose " +
-        "insatiable curiosity has fueled her lifelong journey as a learner and " +
-        "problem solver. From a young age, she found herself drawn to the intricacies " +
-        "of the world, exploring subjects ranging from science and philosophy to " +
-        "occult knowledge. It was this voracious appetite for understanding that " +
-        "led her to delve into coding and artificial intelligence, fascinated by " +
-        "their potential to unravel complex problems and shape the future. Her passion " +
-        "for these fields intertwines seamlessly with her love for music and art, " +
-        "where she finds solace and inspiration. Vivian's creative pursuits extend to " +
-        "her specialization in crafting images infused with sacred geometry and occult " +
-        "symbolism, a reflection of her diverse interests and keen eye for detail.</div>" +
-        "<p></p>" +
-        "<div>Beyond her intellectual pursuits, Vivian finds joy in simple pleasures, " +
-        "such as cooking delicious vegetarian meals and nurturing her love for animals, " +
-        "particularly her beloved shih tzus. Her connection to nature extends to her " +
-        "enthusiasm for gardening and permaculture, finding fulfillment in the symbiotic " +
-        "relationship between humans and the environment. As a talented musician proficient " +
-        "in both piano and guitar, she finds harmony in expressing herself through music, " +
-        "weaving melodies that resonate with her soul. Vivian's diverse skill set and " +
-        "passions converge in her aspiration to work as a software engineer, where she " +
-        "hopes to leverage her expertise while staying true to her interests and values. " +
-        "With her unique blend of creativity, intellect, and compassion, Vivian is poised " +
-        "to make a meaningful impact in any endeavor she undertakes.</div>" +
-        "<p></p>"
-        currentEvent.scrollTo(0, 0);
-        const closeBtn = document.createElement("button");
-        closeBtn.innerText = "close window";
-        currentEvent.appendChild(closeBtn);
-        closeBtn.addEventListener("click", () => {
-            aboutMeStatus = "not clicked";
-            aboutMe.src = "resources/about_me.png";
-            currentEvent.className = "currentEvent";
-            currentEvent.innerHTML = " ";
+        tabs.forEach(tab => {
+            const active = tab.dataset.view === name;
+            tab.classList.toggle("active", active);
+            if (active) tab.setAttribute("aria-current", "page");
+            else tab.removeAttribute("aria-current");
         });
+
+        content.replaceChildren(views[name]()); // the "view" class plays the fade-in
+        history.replaceState(null, "", "#" + name);
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => show(tab.dataset.view));
     });
 
-    projects.addEventListener("click", () => {
-        projectsStatus = "clicked";
-        aboutMeStatus = "not clicked";
-        contactStatus = "not clicked";
-        projects.src = "resources/projects2.png";
-        aboutMe.src = "resources/about_me.png";
-        contact.src = "resources/contact.png";
-        console.log("Projects: ", currentEvent);
-        currentEvent.className = "projectLinks";
-        console.log("Projects: ", currentEvent);
-        currentEvent.innerHTML = "<a class='link' href='https://netflix-wireframe-project.onrender.com/'>Netflix Wireframe (HTML/CSS Only)</a>" +
-        "<p></p>" +
-        "<a class='link' href='https://catstagram-project.onrender.com/'>Catstagram</a>" +
-        "<p></p>" +
-        "<a class='link' href='https://tic-tac-toe-project-pz0g.onrender.com/'>Tic-Tac-Toe</a>" +
-        "<p></p>" +
-        "<a class = link href='https://art-by-yma.onrender.com/'>Art By Yma</a>" +
-        "<p></p>";
-        const closeBtn = document.createElement("button");
-        closeBtn.innerText = "close window";
-        currentEvent.appendChild(closeBtn);
-        closeBtn.addEventListener("click", () => {
-            projectsStatus = "not clicked";
-            projects.src = "resources/projects.png";
-            currentEvent.className = "currentEvent";
-            currentEvent.innerHTML = " ";
-        });
-    });
-
-    contact.addEventListener("click", () => {
-        contactStatus = "clicked";
-        projectsStatus = "not clicked";
-        aboutMeStatus= "not clicked";
-        contact.src = "resources/contact2.png";
-        aboutMe.src = "resources/about_me.png";
-        projects.src = "resources/projects.png";
-        console.log("Contact: ", currentEvent);
-        currentEvent.className = "contactInfo";
-        console.log("Contact: ", currentEvent);
-        currentEvent.innerHTML = "<a class='link' href='mailto:vivcolvmn@gmail.com'>E-mail</a>" +
-        "<p></p>" +
-        "<a class='link' href='https://github.com/vivcolvmn'>Github</a>" +
-        "<p></p>" +
-        "<a class='link' href='https://discord.com/channels/vthcolvmn'>Discord</a>" +
-        "<p></p>";
-        const closeBtn = document.createElement("button");
-        closeBtn.innerText = "close window";
-        currentEvent.appendChild(closeBtn);
-        closeBtn.addEventListener("click", () => {
-            contactStatus = "not clicked";
-            contact.src = "resources/contact.png";
-            currentEvent.className = "currentEvent";
-            currentEvent.innerHTML = " ";
-        });
-    });
-
-    const playlist = document.createElement("div");
-    mainContainer.appendChild(playlist);
-    playlist.className = "playlist"
-    playlist.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4mTnn7lwcW8gOcO69JsJQj?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
-
-})
+    // Open the page named in the URL (#projects), otherwise start on About
+    show(location.hash.slice(1) || "about");
+});

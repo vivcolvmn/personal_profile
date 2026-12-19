@@ -1,76 +1,245 @@
+/* ---------- Theme ---------- */
+:root {
+    --black: #000;
+    --ink: #0b0b0b;
+    --white: #fff;
+    --grey: #b5b5b5;
+    --line: #262626;
+    --red: #e11d2e;
+    --max: 640px;
+}
+
+/* ---------- Base (mobile first) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    text-align: center;
+    -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    padding: 3rem 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.name {
+    margin: 0;
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.name::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin: 1rem auto 0;
+    background: var(--red);
+}
+
+.tagline {
+    margin: 1rem 0 1.5rem;
+    color: var(--grey);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* ---------- Nav buttons ---------- */
+.nav {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+}
+
+.nav button {
+    padding: 0.6rem 0.25rem;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--white);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav button:hover,
+.nav button:focus-visible,
+.nav button.active {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+/* ---------- Injected content ---------- */
+.content {
+    width: 100%;
+    max-width: var(--max);
+    min-height: 26rem; /* keeps the page from jumping between views */
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+}
+
+.view {
+    animation: fade-in 0.35s ease both;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.view h2 {
+    margin: 0 0 1.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+/* ---------- About ---------- */
+.avatar {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    border: 3px solid var(--red);
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.avatar img,
+.avatar-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.avatar img { object-fit: cover; }
+
+.avatar-fallback {
+    display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgb(21, 2, 34);
-    background-image: url("resources/background_img.jpg");
-    background-repeat: no-repeat;
-    background-position:bottom;
-    color: white;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--red);
 }
 
-h1 {
-    height: 134px;
-    width: 1120px;
-    background-image: url("resources/header.png");
+.bio p {
+    margin: 0 0 1.25rem;
+    color: #e6e6e6;
+    font-size: 1rem;
 }
 
-.main {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    width: 1400px;
-    height: 1000px;
+/* ---------- Buttons & link lists ---------- */
+.btn,
+.link-list a {
+    display: block;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border: 2px solid var(--white);
+    border-radius: 4px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s;
 }
 
-.my-details {
-    display: flex;
-    flex-direction: column;
-    margin-right: 100px;
+.btn {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.85rem 2rem;
+    background: var(--red);
+    border-color: var(--red);
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
-.playlist {
-    margin-left: 100px;
+.btn:hover,
+.btn:focus-visible {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--black);
 }
 
-.aboutMe {
-    margin-bottom: 50px;
+.link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
 }
 
-.projects {
-    margin-bottom: 50px;
+.link-list a {
+    padding: 1rem 1.25rem;
+    min-height: 48px; /* comfortable tap target */
 }
 
-.bio {
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-color: rgb(21, 2, 34);
-    padding: 20px;
-    border: 10px solid rgb(255, 174, 200);
-    width: 600px;
-    height: 360px;
-    overflow-y: scroll;
+.link-list a span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
 }
 
-.projectLinks {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-color: rgb(21, 2, 34);
-    padding: 20px;
-    border: 10px solid rgb(255, 174, 200);
-    width: 600px;
-    height: 360px;
+.link-list a:hover,
+.link-list a:focus-visible {
+    background: var(--red);
+    border-color: var(--red);
 }
 
-.contactInfo {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-color: rgb(21, 2, 34);
-    padding: 20px;
-    border: 10px solid rgb(255, 174, 200);
-    width: 600px;
-    height: 360px;
+.link-list a:hover span,
+.link-list a:focus-visible span { color: var(--white); }
+
+.btn:active,
+.link-list a:active { transform: scale(0.98); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding: 2rem 1.25rem 3rem;
+    color: var(--grey);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--line);
 }
 
-.link {
-    color: rgb(255, 174, 200);
-    font-size: 18px;
+.site-footer p { margin: 0; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 600px) {
+    .site-header { padding-top: 4.5rem; }
+    .content { padding-top: 4rem; }
+    .avatar { width: 200px; height: 200px; }
+    .bio p { font-size: 1.05rem; }
+    .btn, .link-list a { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view { animation: none; }
+    * { transition: none !important; }
 }

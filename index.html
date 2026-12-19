@@ -3,10 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vivian's personal profile: about, projects, and contact.">
+    <meta name="theme-color" content="#000000">
     <title>Vivian's Profile Page</title>
     <link rel="stylesheet" href="./my-profile.css">
 </head>
 <body>
-<script src="./my-profile.js"></script>
+
+    <header class="site-header">
+        <h1 class="name">Vivian</h1>
+        <p class="tagline">Full Stack Software Engineer</p>
+
+        <nav class="nav" aria-label="Page sections">
+            <button type="button" data-view="about">About</button>
+            <button type="button" data-view="projects">Projects</button>
+            <button type="button" data-view="contact">Contact</button>
+        </nav>
+    </header>
+
+    <!-- my-profile.js injects the About / Projects / Contact content here -->
+    <main id="content" class="content" aria-live="polite"></main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year">2026</span> Vivian</p>
+    </footer>
+
+    <script src="./my-profile.js"></script>
 </body>
 </html>
