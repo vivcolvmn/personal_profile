@@ -13,17 +13,24 @@ document.addEventListener("DOMContentLoaded", () => {
         "in full-stack JavaScript at Techtonica and have built and deployed " +
         "multiple applications end to end.",
 
-        "Before moving into software, I served as treasurer for the Student " +
-        "Cooperative Association, where I managed finances with " +
-        "QuickBooks and Excel and worked daily across the Microsoft Office suite. " +
-        "That role taught me accuracy, accountability, and how to communicate " +
-        "clearly with a team.",
+        "I came to software after working in the medical field, finance, and " +
+        "sales. In healthcare, I developed precision and attention to detail. In " +
+        "finance, I gained experience with financial record keeping using " +
+        "QuickBooks, Excel, and the Microsoft Office suite. In sales, I built " +
+        "strong customer communication, relationship-building, and problem-solving " +
+        "skills.",
+
+        "I'm currently building two projects with a social mission. The first is a " +
+        "business-to-business food sharing app that connects grocery stores and " +
+        "restaurants with shelters and food pantries to reduce food waste. The " +
+        "second is a crowdfunding app that raises funds for people experiencing " +
+        "homelessness, immigrants, refugees, and people living in war zones.",
 
         "I'm driven by curiosity, enjoy breaking complex problems into clear, " +
         "workable pieces, and I'm especially interested in how artificial " +
         "intelligence can be applied to them. I'm looking for a software " +
         "engineering role where I can keep growing, collaborate with a team, and " +
-        "build products people enjoy using."
+        "build products that address economic inequity and promote social growth."
     ];
 
     const photo = "resources/profile.jpg"; // add your picture at this path
